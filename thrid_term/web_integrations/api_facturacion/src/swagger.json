@@ -1,0 +1,109 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API de Facturacion del Consultor",
+    "description": "API REST que expone los datos de facturacion del consultor para que el ERP del cliente emita los pagos de forma automatica. Construida con NodeJS + ExpressJS, documentada con OpenAPI 3.0 (Swagger).",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Christian Aranguiz",
+      "email": "c.aranguizm@outlook.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Servidor local de desarrollo"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Billing",
+      "description": "Endpoints de facturacion del consultor"
+    }
+  ],
+  "paths": {
+    "/billing/profile": {
+      "get": {
+        "tags": ["Billing"],
+        "summary": "Obtener datos de facturacion del consultor",
+        "description": "Retorna el perfil de facturacion (datos de contacto y monto a cobrar) que el ERP del cliente consume para emitir el pago.",
+        "responses": {
+          "200": {
+            "description": "Perfil de facturacion devuelto correctamente",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BillingProfile" },
+                "example": {
+                  "Nombre": "Christian Aranguiz",
+                  "Documento": 18356104,
+                  "Correo": "c.aranguizm@outlook.com",
+                  "Telefono": 56987654321,
+                  "Direccion": "Av. Apoquindo 4501, Las Condes, Santiago",
+                  "Valor": 1250000,
+                  "Concepto": "Servicios de consultoria en integraciones web — Abril 2026"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BillingProfile": {
+        "type": "object",
+        "required": [
+          "Nombre",
+          "Documento",
+          "Correo",
+          "Telefono",
+          "Direccion",
+          "Valor",
+          "Concepto"
+        ],
+        "properties": {
+          "Nombre": {
+            "type": "string",
+            "description": "Nombre completo del consultor",
+            "example": "Christian Aranguiz"
+          },
+          "Documento": {
+            "type": "integer",
+            "description": "Numero de documento de identidad (RUT sin DV)",
+            "example": 18356104
+          },
+          "Correo": {
+            "type": "string",
+            "format": "email",
+            "description": "Correo electronico de contacto",
+            "example": "c.aranguizm@outlook.com"
+          },
+          "Telefono": {
+            "type": "integer",
+            "description": "Telefono con codigo de pais (sin signos)",
+            "example": 56987654321
+          },
+          "Direccion": {
+            "type": "string",
+            "description": "Direccion fiscal del consultor",
+            "example": "Av. Apoquindo 4501, Las Condes, Santiago"
+          },
+          "Valor": {
+            "type": "integer",
+            "description": "Monto a facturar en pesos chilenos (CLP)",
+            "example": 1250000
+          },
+          "Concepto": {
+            "type": "string",
+            "description": "Descripcion del servicio facturado",
+            "example": "Servicios de consultoria en integraciones web — Abril 2026"
+          }
+        }
+      }
+    }
+  }
+}

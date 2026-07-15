@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+  body{margin:0;background:#1e1e1e;color:#ddd;font-family:-apple-system,BlinkMacSystemFont,sans-serif;}
+  .header{background:#2d2d2d;padding:14px 22px;border-bottom:1px solid #3a3a3a;font-size:14px;color:#9ad;letter-spacing:.3px;}
+  .header b{color:#fff;font-weight:600;}
+  pre{margin:0;padding:24px 28px;background:#282c34!important;font-size:13.5px;line-height:1.55;}
+  code{font-family:"JetBrains Mono","Fira Code",Menlo,Consolas,monospace;}
+</style>
+</head><body>
+<div class="header">src/billing/billing.dto.ts — DTO de facturacion (API4 IPP)</div>
+<pre><code class="language-typescript">/**
+ * Datos del consultor que el sistema de facturacion del cliente
+ * consume via integracion para emitir los pagos automaticamente.
+ *
+ * Los nombres de campo se mantienen en espanol porque asi los
+ * consume el ERP del cliente (no podemos cambiar el contrato).
+ */
+export interface BillingProfileDto {
+  Nombre: string;
+  Documento: number;
+  Correo: string;
+  Telefono: number;
+  Direccion: string;
+  Valor: number;
+  Concepto: string;
+}
+</code></pre>
+<script>hljs.highlightAll();</script>
+</body></html>
