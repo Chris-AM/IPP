@@ -1,0 +1,43 @@
+{
+  "info": {
+    "name": "PokeAPI - Integraciones Web API3",
+    "description": "Coleccion para Actividad Practica Integradora 3 - Newman / CI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "ipp-pokeapi-api3"
+  },
+  "item": [
+    {
+      "name": "GET Pikachu - habilidad primaria",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "const habilidadPrimaria = response.abilities[1].ability.name;",
+              "console.log(habilidadPrimaria);",
+              "pm.test(\"El array 'abilities' contiene al menos dos elementos\", function () {",
+              "    pm.expect(response.abilities.length).to.be.at.least(2);",
+              "});",
+              "pm.test(\"Status code es 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://pokeapi.co/api/v2/pokemon/pikachu",
+          "protocol": "https",
+          "host": ["pokeapi", "co"],
+          "path": ["api", "v2", "pokemon", "pikachu"]
+        }
+      },
+      "response": []
+    }
+  ]
+}

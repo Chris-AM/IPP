@@ -1,0 +1,33 @@
+(node:88599) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+PokeAPI - Integraciones Web API3
+
+→ GET Pikachu - habilidad primaria
+  GET https://pokeapi.co/api/v2/pokemon/pikachu [200 OK, 275.49kB, 183ms]
+  ┌
+  │ 'lightning-rod'
+  └
+  ✓  El array 'abilities' contiene al menos dos elementos
+  ✓  Status code es 200
+
+┌─────────────────────────┬────────────────────┬───────────────────┐
+│                         │           executed │            failed │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              iterations │                  1 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│                requests │                  1 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│            test-scripts │                  1 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│      prerequest-scripts │                  0 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              assertions │                  2 │                 0 │
+├─────────────────────────┴────────────────────┴───────────────────┤
+│ total run duration: 219ms                                        │
+├──────────────────────────────────────────────────────────────────┤
+│ total data received: 274.34kB (approx)                           │
+├──────────────────────────────────────────────────────────────────┤
+│ average response time: 183ms [min: 183ms, max: 183ms, s.d.: 0µs] │
+└──────────────────────────────────────────────────────────────────┘
