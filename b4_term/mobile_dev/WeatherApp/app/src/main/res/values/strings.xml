@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Weather App</string>
+    <string name="bienvenida">Bienvenido a la aplicación del clima</string>
+    <string name="boton_pronostico">Pronóstico actual</string>
+    <string name="boton_listado">Listado de ciudades</string>
+    <string name="titulo_ciudades">Ciudades disponibles</string>
+</resources>
