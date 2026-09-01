@@ -38,3 +38,8 @@ local.properties
 *.apk
 *.aab
 captures/
+
+# ===== Material de lecturas scrapeado (a5_term) =====
+a5_term/**/consignas/lectura*.txt
+a5_term/**/consignas/figuras/
+a5_term/**/consignas/Programa.pdf
