@@ -1,0 +1,20 @@
+{
+  "name": "personal-profile-app",
+  "version": "1.0.0",
+  "description": "Servidor Express con rutas de perfil y una API JSON.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "freecodecamp"
+  ],
+  "author": "Christian Aránguiz",
+  "license": "MIT",
+  "dependencies": {
+    "express": "5.2.1"
+  }
+}
