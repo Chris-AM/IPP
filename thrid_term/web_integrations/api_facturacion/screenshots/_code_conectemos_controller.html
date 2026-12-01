@@ -1,0 +1,142 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+  body{margin:0;background:#1e1e1e;color:#ddd;font-family:-apple-system,BlinkMacSystemFont,sans-serif;}
+  .header{background:#2d2d2d;padding:14px 22px;border-bottom:1px solid #3a3a3a;font-size:14px;color:#9ad;letter-spacing:.3px;}
+  .header b{color:#fff;font-weight:600;}
+  pre{margin:0;padding:24px 28px;background:#282c34!important;font-size:13.5px;line-height:1.55;}
+  code{font-family:"JetBrains Mono","Fira Code",Menlo,Consolas,monospace;}
+</style>
+</head><body>
+<div class="header">Conectemos backend (proyecto profesional propio) — institution.controller.ts (NestJS + Swagger)</div>
+<pre><code class="language-typescript">import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  Patch,
+  Post,
+  Query,
+} from &quot;@nestjs/common&quot;;
+import {
+  ApiBody,
+  ApiOperation,
+  ApiParam,
+  ApiResponse,
+  ApiTags,
+} from &quot;@nestjs/swagger&quot;;
+import { Auth } from &quot;@features/auth/infrastructure/decorators/auth.decorator&quot;;
+import { ValidRoles } from &quot;@features/user/enums/valid-roles.enum&quot;;
+import { InstitutionService } from &quot;../application/services/institution.service&quot;;
+import {
+  CreateInstitutionDto,
+  QueryInstitutionsDto,
+  UpdateInstitutionDto,
+} from &quot;../application/dto&quot;;
+import { InstitutionResponseDto } from &quot;../application/responses/institution-response.dto&quot;;
+
+@ApiTags(&quot;Institutions&quot;)
+@Controller(&quot;institutions&quot;)
+export class InstitutionController {
+  constructor(private readonly institutionService: InstitutionService) {}
+
+  /**
+   * Creates a new institution. Admin only.
+   *
+   * @route POST /institutions
+   */
+  @Post()
+  @HttpCode(HttpStatus.CREATED)
+  @Auth(ValidRoles.ADMIN)
+  @ApiOperation({ summary: &quot;Create a new institution&quot; })
+  @ApiBody({ type: CreateInstitutionDto })
+  @ApiResponse({ status: 201, type: InstitutionResponseDto })
+  @ApiResponse({ status: 400, description: &quot;Invalid data&quot; })
+  @ApiResponse({
+    status: 409,
+    description: &quot;Institution with that name already exists&quot;,
+  })
+  async createInstitution(
+    @Body() dto: CreateInstitutionDto,
+  ): Promise&lt;InstitutionResponseDto&gt; {
+    return this.institutionService.createInstitution(dto);
+  }
+
+  /**
+   * Returns institutions sorted by enrolledCount descending.
+   * Public endpoint — used by the landing page map and ranking widget.
+   *
+   * @route GET /institutions/ranking
+   */
+  @Get(&quot;ranking&quot;)
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: &quot;Get institutions ranked by enrolled members&quot; })
+  @ApiResponse({ status: 200, type: [InstitutionResponseDto] })
+  async getRanking(
+    @Query() query: QueryInstitutionsDto,
+  ): Promise&lt;InstitutionResponseDto[]&gt; {
+    return this.institutionService.getRanking(query);
+  }
+
+  /**
+   * Retrieves a single institution by UUID or slug.
+   * Public endpoint.
+   *
+   * @route GET /institutions/:term
+   */
+  @Get(&quot;:term&quot;)
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: &quot;Get institution by UUID or slug&quot; })
+  @ApiParam({ name: &quot;term&quot;, description: &quot;UUID or slug of the institution&quot; })
+  @ApiResponse({ status: 200, type: InstitutionResponseDto })
+  @ApiResponse({ status: 404, description: &quot;Institution not found&quot; })
+  async getInstitution(
+    @Param(&quot;term&quot;) term: string,
+  ): Promise&lt;InstitutionResponseDto&gt; {
+    return this.institutionService.getInstitutionBySearchTerm(term);
+  }
+
+  /**
+   * Updates an institution. Admin only.
+   *
+   * @route PATCH /institutions/:term
+   */
+  @Patch(&quot;:term&quot;)
+  @HttpCode(HttpStatus.OK)
+  @Auth(ValidRoles.ADMIN)
+  @ApiOperation({ summary: &quot;Update institution by UUID or slug&quot; })
+  @ApiParam({ name: &quot;term&quot;, description: &quot;UUID or slug of the institution&quot; })
+  @ApiBody({ type: UpdateInstitutionDto })
+  @ApiResponse({ status: 200, type: InstitutionResponseDto })
+  @ApiResponse({ status: 404, description: &quot;Institution not found&quot; })
+  async updateInstitution(
+    @Param(&quot;term&quot;) term: string,
+    @Body() dto: UpdateInstitutionDto,
+  ): Promise&lt;InstitutionResponseDto&gt; {
+    return this.institutionService.updateInstitution(term, dto);
+  }
+
+  /**
+   * Soft deletes an institution. Admin only.
+   *
+   * @route DELETE /institutions/:term
+   */
+  @Delete(&quot;:term&quot;)
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Auth(ValidRoles.ADMIN)
+  @ApiOperation({ summary: &quot;Soft delete institution by UUID or slug&quot; })
+  @ApiParam({ name: &quot;term&quot;, description: &quot;UUID or slug of the institution&quot; })
+  @ApiResponse({ status: 204, description: &quot;Institution deactivated&quot; })
+  @ApiResponse({ status: 404, description: &quot;Institution not found&quot; })
+  async softDeleteInstitution(@Param(&quot;term&quot;) term: string): Promise&lt;void&gt; {
+    return this.institutionService.softDeleteInstitution(term);
+  }
+}
+</code></pre>
+<script>hljs.highlightAll();</script>
+</body></html>

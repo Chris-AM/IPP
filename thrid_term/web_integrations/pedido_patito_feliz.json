@@ -1,0 +1,27 @@
+{
+  "OrderID": "PF-2026-00147",
+  "Address": "Av. Providencia 1234, Piso 3, Santiago, Chile",
+  "Status": "In Transit",
+  "Articles": [
+    {
+      "Name": "Laptop Dell XPS 15",
+      "Quantity": 2,
+      "Dangerous": false
+    },
+    {
+      "Name": "Lithium Battery Pack 48V",
+      "Quantity": 5,
+      "Dangerous": true
+    },
+    {
+      "Name": "Office Chair Ergonomic",
+      "Quantity": 1,
+      "Dangerous": false
+    },
+    {
+      "Name": "Industrial Solvent Cleaner",
+      "Quantity": 3,
+      "Dangerous": true
+    }
+  ]
+}

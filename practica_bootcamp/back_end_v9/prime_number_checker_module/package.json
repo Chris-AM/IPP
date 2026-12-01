@@ -1,0 +1,15 @@
+{
+  "name": "prime-checker",
+  "version": "1.0.0",
+  "description": "Módulo npm que verifica si un número entero es primo.",
+  "main": "index.js",
+  "type": "commonjs",
+  "keywords": [
+    "prime",
+    "number",
+    "math",
+    "freecodecamp"
+  ],
+  "author": "Christian Aránguiz",
+  "license": "MIT"
+}

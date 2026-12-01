@@ -1,0 +1,27 @@
+// ============================================================
+// Integraciones Web — Actividad Práctica Integradora 2
+// Autor: Christian Aránguiz
+// Endpoint: GET https://pokeapi.co/api/v2/pokemon/pikachu
+//
+// Script para Postman — pestaña "Scripts" → opción "Post-response"
+// (Nota: en versiones recientes de Postman la antigua pestaña "Tests"
+//  fue reorganizada dentro de la nueva sección "Scripts → Post-response".
+//  La sintaxis y el objeto "pm" no cambiaron.)
+// ============================================================
+
+// Parseamos la respuesta JSON del endpoint PokeAPI
+const response = pm.response.json();
+
+// Accedemos al segundo elemento del array "abilities" (índice 1),
+// que corresponde a la habilidad primaria según la consigna.
+const habilidadPrimaria = response.abilities[1].ability.name;
+
+// Imprimimos únicamente el valor solicitado por la consola de Postman
+console.log(habilidadPrimaria);
+
+// Validación: confirmamos que el array contiene al menos dos elementos
+pm.test("El array 'abilities' contiene al menos dos elementos", function () {
+    pm.expect(response.abilities.length).to.be.at.least(2);
+});
+
+// Salida esperada por consola: lightning-rod

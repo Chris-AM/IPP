@@ -1,0 +1,52 @@
+============================================================
+Integraciones Web - Actividad Practica Integradora 3 (API3)
+Autor: Christian Aranguiz
+Tema: Integracion Continua (CI) - Postman + Newman
+============================================================
+
+OBJETIVO
+--------
+Ejecutar desde Newman la coleccion de Postman creada para la API2
+(consulta a PokeAPI sobre Pikachu y validacion de la habilidad primaria),
+acercando el flujo a una pipeline de Integracion Continua.
+
+REQUISITOS PREVIOS
+------------------
+- Node.js instalado en el equipo.
+- Newman instalado de forma global:
+    npm install -g newman
+- Archivo de coleccion exportado desde Postman:
+    PokeAPI_API3.postman_collection.json
+
+COMANDO EJECUTADO
+-----------------
+newman run PokeAPI_API3.postman_collection.json
+
+RESULTADO DE LA EJECUCION
+-------------------------
+PokeAPI - Integraciones Web API3
+
+-> GET Pikachu - habilidad primaria
+   GET https://pokeapi.co/api/v2/pokemon/pikachu [200 OK, 275.49kB, 183ms]
+   |
+   | 'lightning-rod'
+   |
+   v  El array 'abilities' contiene al menos dos elementos
+   v  Status code es 200
+
+   iterations:    1 ejecutada / 0 fallidas
+   requests:      1 ejecutada / 0 fallidas
+   test-scripts:  1 ejecutado / 0 fallidos
+   assertions:    2 ejecutadas / 0 fallidas
+   total run duration: 219 ms
+
+CONCLUSION
+----------
+La coleccion se ejecuto correctamente desde la linea de comandos a
+traves de Newman, devolviendo el codigo HTTP 200, registrando en
+consola el valor 'lightning-rod' (segundo elemento del array
+'abilities' de Pikachu) y aprobando las dos validaciones definidas en
+el script post-response. Esto valida que el ambiente queda preparado
+para integrarse en una pipeline de CI/CD: el mismo comando puede
+ejecutarse desde un job de GitHub Actions, GitLab CI o Jenkins,
+generando reportes automaticos del estado de la integracion.

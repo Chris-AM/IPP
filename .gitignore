@@ -1,1 +1,45 @@
+# ===== macOS =====
 .DS_Store
+
+# ===== Credenciales y secrets =====
+.env
+.env.*
+*.local
+*.local.js
+*.local.json
+
+# ===== Config interna / agente (no publicar) =====
+.claude/
+CLAUDE.md
+
+# ===== Datos personales sensibles (repo PÚBLICO) =====
+internship_skip/
+scripts/
+**/Currículum*Vitae*.pdf
+**/cv_*.pdf
+
+# ===== Artefactos de scraping del campus =====
+3.5_term/*.txt
+
+# ===== Node =====
+node_modules/
+
+# ===== Archivos temporales de Office =====
+~$*
+
+# ===== Android / Gradle (proyecto Weather App) =====
+*.iml
+.gradle/
+**/build/
+local.properties
+.idea/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+captures/
+
+# ===== Material de lecturas scrapeado (a5_term) =====
+a5_term/**/consignas/lectura*.txt
+a5_term/**/consignas/figuras/
+a5_term/**/consignas/Programa.pdf

@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+  body{margin:0;background:#1e1e1e;color:#ddd;font-family:-apple-system,BlinkMacSystemFont,sans-serif;}
+  .header{background:#2d2d2d;padding:14px 22px;border-bottom:1px solid #3a3a3a;font-size:14px;color:#9ad;letter-spacing:.3px;}
+  .header b{color:#fff;font-weight:600;}
+  pre{margin:0;padding:24px 28px;background:#282c34!important;font-size:13.5px;line-height:1.55;}
+  code{font-family:"JetBrains Mono","Fira Code",Menlo,Consolas,monospace;}
+</style>
+</head><body>
+<div class="header">Conectemos backend (proyecto profesional propio) — health-check.controller.ts (NestJS + Swagger)</div>
+<pre><code class="language-typescript">import { Controller, Get } from &quot;@nestjs/common&quot;;
+import { ApiOkResponse, ApiTags } from &quot;@nestjs/swagger&quot;;
+import { HealthCheck, HealthCheckService, TypeOrmHealthIndicator } from &quot;@nestjs/terminus&quot;;
+
+@ApiTags(&quot;Health Check&quot;)
+@Controller(&quot;health-check&quot;)
+export class HealthCheckController {
+  constructor(
+    private readonly healthService: HealthCheckService,
+    private readonly dbHealth: TypeOrmHealthIndicator,
+  ) {}
+
+  @Get()
+  @HealthCheck()
+  @ApiOkResponse({ description: &quot;Health check successful&quot; })
+  check() {
+    return this.healthService.check([
+      () =&gt; this.dbHealth.pingCheck(&quot;database&quot;, { timeout: 1500 }),
+    ]);
+  }
+}
+</code></pre>
+<script>hljs.highlightAll();</script>
+</body></html>
