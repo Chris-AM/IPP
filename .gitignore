@@ -10,7 +10,6 @@
 
 # ===== Config interna / agente (no publicar) =====
 .claude/
-CLAUDE.md
 
 # ===== Datos personales sensibles (repo PÚBLICO) =====
 internship_skip/
