@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <main class="app">
+      <h1>Weather App</h1>
+
+      <div class="controls">
+        <label for="city-select">City</label>
+        <select id="city-select">
+          <option value=""></option>
+          <option value="new york">New York</option>
+          <option value="los angeles">Los Angeles</option>
+          <option value="chicago">Chicago</option>
+          <option value="paris">Paris</option>
+          <option value="tokyo">Tokyo</option>
+          <option value="london">London</option>
+        </select>
+        <button id="get-weather-btn" type="button">Get Weather</button>
+      </div>
+
+      <section id="weather-info" class="weather-card hidden">
+        <img id="weather-icon" src="" alt="Weather icon" />
+        <h2 id="location"></h2>
+        <p id="weather-main" class="weather-main"></p>
+        <ul class="details">
+          <li>Temperature: <span id="main-temperature"></span> °C</li>
+          <li>Feels like: <span id="feels-like"></span> °C</li>
+          <li>Humidity: <span id="humidity"></span> %</li>
+          <li>Wind: <span id="wind"></span> m/s</li>
+          <li>Wind gust: <span id="wind-gust"></span> m/s</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
